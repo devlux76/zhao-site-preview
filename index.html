@@ -159,7 +159,7 @@ footer { padding:1.3rem 0; font-size:.9rem }
   <a class="brand" href="#main" aria-label="Zhao home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3420 1000" aria-hidden="true"><g fill="currentColor"><path transform="translate(0 880) scale(1 -1)" d="M164 718V518C164 362 152 134 26 -22C55 -34 105 -67 125 -86C255 81 278 344 278 517V628C331 633 384 640 438 647V-67H557V665C604 673 651 681 696 691C713 345 749 67 895 -91C915 -58 954 -9 983 15C853 142 821 415 808 716L893 740L783 827C639 779 388 739 164 718Z"/><g transform="translate(1120 700) scale(.32 -.32)"><path transform="translate(0 0)" d="M115 1493H1370V1260L569 291H1393V0H92V233L893 1202H115Z"/><path transform="translate(1665 0)" d="M188 1493H573V924H1141V1493H1526V0H1141V633H573V0H188Z"/><path transform="translate(3559 0)" d="M1094 272H492L397 0H10L563 1493H1022L1575 0H1188ZM588 549H997L793 1143Z"/><path transform="translate(5324 0)" d="M870 1241Q694 1241 597.0 1111.0Q500 981 500 745Q500 510 597.0 380.0Q694 250 870 250Q1047 250 1144.0 380.0Q1241 510 1241 745Q1241 981 1144.0 1111.0Q1047 1241 870 1241ZM870 1520Q1230 1520 1434.0 1314.0Q1638 1108 1638 745Q1638 383 1434.0 177.0Q1230 -29 870 -29Q511 -29 306.5 177.0Q102 383 102 745Q102 1108 306.5 1314.0Q511 1520 870 1520Z"/></g></g></svg></a>
   <nav aria-label="Main">
     <a href="#example">Code example</a><a href="#workflow">How it works</a><a href="#faq">FAQ</a>
-    <a class="button" href="#hosted">Plans &amp; pricing</a>
+    <a class="button" href="#hosted">Plans</a>
   </nav>
 </div></header>
 <main id="main">
@@ -220,7 +220,7 @@ export function main(): string {
   return run("retry");
 }</pre>
       <p>Run <code>tsc --noEmit --strict src/app.ts</code>. Expect TS2345 at line 4. Change <code>"retry"</code> to <code>1</code> and rerun. The compiler should exit successfully.</p>
-      <p>With the preview installed, activate the scratch project and ask your agent to call <code>uses</code> on <code>run</code>. It should identify <code>main</code> in <code>src/app.ts</code>. Preview the change with <code>text_edit</code>, apply it with the preview revision, then call <code>undo</code>. In our run, undo restored the original bytes.</p>
+      <p>With Zhao installed, activate the scratch project and ask your agent to call <code>uses</code> on <code>run</code>. It should identify <code>main</code> in <code>src/app.ts</code>. Preview the change with <code>text_edit</code>, apply it with the preview revision, then call <code>undo</code>. In our run, undo restored the original bytes.</p>
       <p>To test the guard, save the three-line <code>retries</code> function above with <code>return 3;</code>. Preview the change to 5. Save 8 yourself, then apply the preview with its original revision. Check for <code>stale_revision</code> and confirm the file still says 8.</p>
     </details>
   </section>
@@ -241,7 +241,7 @@ export function main(): string {
       </dl>
     </div>
     <div>
-      <p>With the preview installed, add <code>zhao-mcp</code> as a local server in your agent’s MCP settings. Enable the pack for your language and open one repository.</p>
+      <p>With Zhao installed, add <code>zhao-mcp</code> as a local server in your agent’s MCP settings. Enable the pack for your language and open one repository.</p>
       <p>Select a function and try this prompt before a rename.</p><blockquote>Use Zhao to find the callers of this function. Show me the files a rename would touch and flag any references you can’t resolve. Wait for my review before writing.</blockquote>
       <p>Your existing Git host, code review and CI checks still fit the same workflow.</p>
     </div>
@@ -251,14 +251,14 @@ export function main(): string {
     <div class="grid">
       <div><h3>Local code graph</h3><p>Zhao builds its index in your environment. You can navigate and edit without sending code to an embedding provider.</p></div>
       <div><h3>Your agent</h3><p>Your agent can pass tool results to its model. Its provider and your settings determine how those results are handled.</p></div>
-      <div><h3>Optional hosted search</h3><p>The planned service would turn search terms and code excerpts into vectors. The design keeps the index local and skips cloud caching of inputs and vectors.</p></div>
+      <div><h3>Hosted search</h3><p>Zhao’s hosted service processes search terms and code excerpts and returns vectors to your machine. Your index stays local. Zhao doesn’t cache your inputs or vectors in the cloud.</p></div>
     </div>
   </section>
   <section class="block" id="hosted">
-    <p class="label">Plans &amp; pricing</p><h2>Local tools are free. Hosted search is optional.</h2>
+    <p class="label">Plans</p><h2>Free local tools. Hosted search with a subscription.</h2>
     <div class="grid plans">
       <div class="plan"><p class="label">Local</p><h3>Free</h3><p>Trace calls and protect edits on your machine.</p><ul><li>Code navigation, previews and undo</li><li>Optional semantic search with your own compatible embedding model</li></ul></div>
-      <div class="plan"><p class="label">Hosted search · Planned</p><h3>Price to be announced</h3><p>Search by meaning without running a model server.</p><ul><li>Hosted embedding generation</li><li>Local search index and the same edit controls</li></ul></div>
+      <div class="plan"><p class="label">Subscription</p><h3>Hosted search</h3><p>Find code by describing what it does, without running your own model server.</p><ul><li>Hosted embedding generation</li><li>Local search index and the same edit controls</li></ul></div>
     </div>
   </section>
   <section class="block faq" id="faq">
@@ -266,7 +266,7 @@ export function main(): string {
       <details><summary>Can I use Zhao alongside my current tools?</summary><p>Yes. Connect it to one project through MCP and start with caller lookups. The revision guard covers writes made through Zhao with a pinned revision. Direct shell and editor writes use their own rules.</p></details>
       <details><summary>What happens when a reference is ambiguous?</summary><p>Strict rename can refuse a change when it can’t verify a reference. Dynamic calls may have no resolved target. Check the reported sites and run your tests before merging.</p></details>
       <details><summary>What if an edit breaks CI?</summary><p>Use the diff to locate the change and run the failing check locally. Zhao can undo a recorded edit when the file still matches the version it wrote.</p></details>
-      <details><summary>Can I sign up for hosted search today?</summary><p>Hosted search is in development. Pricing and usage limits are pending. The free structural tools work independently of the subscription.</p></details>
+      <details><summary>Do I need a subscription to use Zhao?</summary><p>No. Code navigation, guarded edits and undo are free. The subscription gives you hosted search by meaning without a model server to set up or maintain.</p></details>
     </div>
   </section>
 </div>
