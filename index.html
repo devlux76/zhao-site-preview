@@ -251,14 +251,14 @@ export function main(): string {
     <div class="grid">
       <div><h3>Local code graph</h3><p>Zhao builds its index in your environment. You can navigate and edit without sending code to an embedding provider.</p></div>
       <div><h3>Your agent</h3><p>Your agent can pass tool results to its model. Its provider and your settings determine how those results are handled.</p></div>
-      <div><h3>Hosted search</h3><p>Zhao’s hosted service processes search terms and code excerpts and returns vectors to your machine. Your index stays local. Zhao doesn’t cache your inputs or vectors in the cloud.</p></div>
+      <div><h3>Hosted search</h3><p>No repository upload or remote access to your checkout. The service receives only the search text and code snippets needed to generate vectors. It returns the vectors without caching them or the inputs. Your vectors and search index stay on your machine.</p></div>
     </div>
   </section>
   <section class="block" id="hosted">
     <p class="label">Plans</p><h2>Free local tools. Hosted search with a subscription.</h2>
     <div class="grid plans">
       <div class="plan"><p class="label">Local</p><h3>Free</h3><p>Trace calls and protect edits on your machine.</p><ul><li>Code navigation, previews and undo</li><li>Optional semantic search with your own compatible embedding model</li></ul></div>
-      <div class="plan"><p class="label">Subscription</p><h3>Hosted search</h3><p>Find code by describing what it does, without running your own model server.</p><ul><li>Hosted embedding generation</li><li>Local search index and the same edit controls</li></ul></div>
+      <div class="plan"><p class="label">Subscription</p><h3>Hosted search</h3><p>Find code by describing what it does. Skip setting up, configuring, and maintaining an embedding server.</p><ul><li>We run the embedding server</li><li>Your vectors and search index stay on your machine</li></ul></div>
     </div>
   </section>
   <section class="block faq" id="faq">
@@ -266,7 +266,7 @@ export function main(): string {
       <details><summary>Can I use Zhao alongside my current tools?</summary><p>Yes. Connect it to one project through MCP and start with caller lookups. The revision guard covers writes made through Zhao with a pinned revision. Direct shell and editor writes use their own rules.</p></details>
       <details><summary>What happens when a reference is ambiguous?</summary><p>Strict rename can refuse a change when it can’t verify a reference. Dynamic calls may have no resolved target. Check the reported sites and run your tests before merging.</p></details>
       <details><summary>What if an edit breaks CI?</summary><p>Use the diff to locate the change and run the failing check locally. Zhao can undo a recorded edit when the file still matches the version it wrote.</p></details>
-      <details><summary>Do I need a subscription to use Zhao?</summary><p>No. Code navigation, guarded edits and undo are free. The subscription gives you hosted search by meaning without a model server to set up or maintain.</p></details>
+      <details><summary>Do I need a subscription to use Zhao?</summary><p>No. Code navigation, guarded edits and undo are free. Subscribe to search by meaning without running your own embedding server. Your checkout stays local.</p></details>
     </div>
   </section>
 </div>
