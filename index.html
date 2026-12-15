@@ -1,34 +1,301 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Zhao · Get a grip on your code</title><style>
-:root{color-scheme:light;--ink:#101619;--paper:#edf2ef;--jade:#79e0bd;--amber:#f2b866;--line:#adbbb4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 system-ui,sans-serif}a{color:inherit;text-underline-offset:.2em}a:focus-visible{outline:3px solid #006951;outline-offset:4px}.wrap{max-width:74rem;width:calc(100% - 2.5rem);margin:auto}header{border-bottom:1px solid var(--line)}header .wrap{min-height:4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}svg{display:block;width:7.7rem}.small{font:750 .78rem/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}.hero{padding:clamp(2.5rem,6vw,5rem) 0 2rem}h1,h2,h3{letter-spacing:-.05em;line-height:1.03;margin:0}h1{font-size:clamp(2.6rem,6.7vw,6.15rem);max-width:18ch;margin:.12em 0 .2em}h2{font-size:clamp(2.25rem,5vw,4.6rem);max-width:15ch}p{max-width:65ch}.hero p:not(.small){font-size:clamp(1.05rem,2vw,1.4rem);margin:0 0 1rem}.cta{display:inline-block;font-weight:800;background:var(--jade);border:2px solid var(--ink);padding:.6rem 1rem;text-decoration:none;margin-right:.75rem}.proof{background:var(--ink);color:var(--paper);padding:clamp(1.3rem,4vw,3.1rem);border-radius:.65rem}.proof .small{color:var(--jade)}.lanes{display:grid;grid-template-columns:repeat(3,1fr);margin:1.45rem 0;padding:0;list-style:none;border:1px solid #566460}.lanes li{padding:1rem;min-width:0}.lanes li+li{border-left:1px solid #566460}.lanes h3{font-size:1.2rem}.lanes p{margin-bottom:0}.stop{background:var(--jade);color:var(--ink)}.stop strong{font-weight:850}.opener{font-weight:700}
-body{overflow-wrap:anywhere}
-header .wrap{flex-wrap:wrap;gap:.25rem 1rem;padding-block:.5rem}
-header a{display:flex;align-items:center;min-height:44px;max-width:100%}
-svg{max-width:100%;height:auto}
-.cta{margin:0;max-width:100%;min-height:44px;text-align:center;padding-inline:clamp(.5rem,3vw,1rem)}
-.mistakes{padding:2.5rem 0}
-.pair,.mistakes dl>div{display:grid;grid-template-columns:2fr 3fr;gap:1.5rem}
-.mistakes h2{max-width:none;font-size:clamp(1.55rem,3.2vw,2.6rem);line-height:1.12}
-.mistakes dl{margin:1.25rem 0 0}
-.mistakes dl>div{border-top:1px solid var(--line);padding:1rem 0}
-.mistakes dt{font-weight:800}
-.mistakes dd{margin:0;max-width:65ch}
-@container (width < 40rem){
-  .pair,.mistakes dl>div{grid-template-columns:1fr;gap:.4rem}
-  .pair h2+h2{font-size:1.35rem;letter-spacing:-.03em;color:#006951}
-  .lanes{grid-template-columns:1fr}
-  .lanes li+li{border-left:0;border-top:1px solid #566460}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Zhao helps AI coding agents trace callers, preview diffs and stop stale edits before they overwrite your work. Explore a real TypeScript example.">
+<title>Zhao · Get a grip on your code</title>
+<style>
+:root {
+  --paper:#f4f7f3; --ink:#101c1b; --muted:#475b57; --line:#cbd7d0;
+  --green:#00634f; --jade:#79e0bd; --dark:#111d20; --amber:#f2b866;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
 }
-main{container-type:inline-size}
-.selling{padding:3.25rem 0}.selling p{font-size:1.1rem}.quiet{padding:1.5rem 0;border-top:1px solid var(--line)}.skip{position:absolute;top:-10rem;background:white;padding:.5rem}.skip:focus{top:0}@media(max-width:640px){
-  .hero{padding-top:2rem}
-  .wrap{width:calc(100% - 32px)}
-  .proof,.lanes li{padding:clamp(12px,4vw,1rem)}
-  h1{font-size:clamp(2rem,13vw,2.6rem)}
-  h2{font-size:clamp(1.75rem,11vw,2.25rem)}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.55 system-ui,sans-serif; overflow-wrap:anywhere }
+a { color:inherit; text-underline-offset:.22em }
+a:hover { color:var(--green) }
+:focus-visible { outline:3px solid #008c79; outline-offset:5px }
+.wrap { width:min(70rem, 91%); margin:auto }
+.skip { position:absolute; left:1rem; top:-12rem; background:white; padding:1rem; z-index:2 }
+.skip:focus { top:1rem }
+header { border-bottom:1px solid var(--line); background:var(--paper) }
+header .wrap, nav, .actions, .bar, .proofline, footer, .switch { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.5rem }
+header .wrap, .bar, footer { justify-content:space-between }
+header .wrap { padding:.8rem 0 }
+header a, .button, footer a { min-height:44px; display:inline-flex; align-items:center; justify-content:center; max-width:100%; text-decoration:none; font-weight:650 }
+nav { font-size:.925rem; gap:.4rem 1.8rem }
+.brand svg { width:7rem; max-width:100%; height:auto }
+.button { padding:.75rem 1.25rem; border:1px solid #a6b8af; border-radius:.48rem; gap:.75rem; font-size:1rem; background:#ffffff90; letter-spacing:-.02em }
+.button:hover { background:white; border-color:var(--green) }
+.primary { color:white; background:var(--green); border-color:var(--green) }
+.primary:hover { background:#004234; color:white }
+button { font:inherit; cursor:pointer }
+header .button { font-size:.9rem; padding:.5rem 1rem; background:var(--ink); color:white }
+header .button:hover { background:var(--green) }
+main { container-type:inline-size }
+h1,h2,h3,p,figure { margin:0 }
+h1,h2,h3 { line-height:1.08; text-wrap:balance; letter-spacing:-.05em }
+h1 { font-size:clamp(2.4rem,6.1vw,5.15rem); font-weight:720; letter-spacing:-.067em; line-height:1.02 }
+h1 em { font:italic 1.08em/.99 Georgia,serif; letter-spacing:-.06em; color:var(--green) }
+h2 { font-size:clamp(2rem,4vw,3.35rem) }
+h3 { font-size:1.32rem; letter-spacing:-.035em }
+p { max-width:62ch; color:var(--muted) }
+code,pre,.mono { font-family:var(--mono) }
+code { font-size:.92em }
+.label { color:var(--green); font:650 .76rem/1.4 var(--mono); letter-spacing:.1em; text-transform:uppercase }
+.hero { padding:clamp(2.4rem,4.6vw,4.3rem) 0 2.4rem; text-align:center }
+.hero p { margin-inline:auto }
+.hero .label { margin-bottom:1.25rem }
+.lead { font-size:clamp(1.05rem,1.55vw,1.25rem); max-width:54ch; margin-top:1.35rem; text-wrap:balance; line-height:1.48 }
+.actions { justify-content:center; gap:.75rem; margin:1.6rem auto .8rem }
+.note { font-size:.88rem }
+.stage { background:radial-gradient(#bed2c9 1px,transparent 1px) center/15px 15px; padding:1rem 0; border-radius:1rem }
+.editor { background:var(--dark); color:#f5fbf7; border:1px solid #334541; border-radius:1rem; box-shadow:0 15px 35px #153a2a20; width:min(60rem,94%); margin:auto; overflow:hidden }
+.bar { padding:.85rem 1.5rem; border-bottom:1px solid #344345; font: .88rem/1.5 var(--mono); color:#d2dfdc }
+.file { display:flex; align-items:center; gap:.7rem; min-width:0 }
+.ts { font:800 .72rem/1 system-ui; color:#101619; background:#9fcffc; padding:.4rem .2rem .2rem .4rem; border-radius:.15rem }
+.bar small { color:#b1c3c0; font-size:.79rem }
+.split { display:grid; grid-template-columns:1.25fr 1fr }
+.code { padding:1.7rem 0; min-width:0; align-self:center }
+pre { white-space:pre-wrap; margin:0; font-size:clamp(.82rem,1.22vw,1rem); line-height:1.85; tab-size:2 }
+.line { display:block; padding-inline:1.5rem .75rem }
+.line b { display:inline-block; width:2.5ch; color:#96a9aa; font-weight:400; user-select:none }
+.minus { color:#ffb0a8; background:#492b2d }
+.plus { color:#97edc9; background:#143e33 }
+.minus b,.plus b { color:inherit }
+.kw { color:#c3b2ff }
+.fn { color:#87d8fa }
+.code .label { padding:0 1.5rem 1rem; color:#abbfbd }
+.decision { border-left:1px solid #344345; padding:1.7rem; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:.7rem; background:#172729 }
+.decision h3 { color:var(--jade); font-size:1.45rem; display:flex; align-items:center; gap:.6rem }
+.decision p { color:#d6e4df; line-height:1.45; font-size:.98rem }
+.decision code { color:var(--jade) }
+.switch { justify-content:space-between; padding:.8rem 1.5rem; border-top:1px solid #344345; color:#c3d5ce; font-size:.88rem }
+.switch button, .final .button { color:var(--ink); background:var(--jade); border:0; font-weight:720; padding:.6rem 1rem; border-radius:.4rem; min-height:44px }
+.switch button:hover,.final .button:hover { background:#a9f8d7 }
+.switch button:focus-visible,.final a:focus-visible { outline-color:white }
+.proofline { justify-content:center; margin:1.45rem auto 0; font-weight:620; font-size:.94rem; gap:.6rem 1.8rem }
+.proofline span::before { content:"✓"; color:var(--green); padding-right:.45rem }
+.story { max-width:59ch; margin:1.8rem auto 3.6rem; text-align:center; font-size:1.08rem; text-wrap:balance }
+section[id],figure[id] { scroll-margin-top:1rem }
+.block { border-top:1px solid var(--line); padding:clamp(2.7rem,6vw,5.4rem) 0 }
+.block .label { margin-bottom:.9rem }
+.block h2+p { margin-top:1.1rem; font-size:1.1rem }
+.feature { display:grid; grid-template-columns:1fr 1.13fr; align-items:center; gap:clamp(2rem,6vw,5rem) }
+.feature p+p { margin-top:1rem }
+.feature .editor { width:100%; box-shadow:none }
+.feature .bar { padding-block:.9rem }
+.feature pre { font-size:.9rem; padding:1rem 0 }
+.feature .ok { color:var(--jade) }
+.feature .error { color:var(--amber) }
+details { border-top:1px solid var(--line); padding:1rem 0 }
+summary { cursor:pointer; font-weight:680; min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:1rem; list-style:none; letter-spacing:-.015em }
+summary::-webkit-details-marker { display:none }
+summary::after { content:"+"; font:1.5rem var(--mono); color:var(--green) }
+details[open] summary::after { content:"−" }
+details p { padding:.5rem 0; max-width:72ch }
+.method { margin-top:2rem; padding-bottom:0 }
+.method pre { margin-top:1rem; padding:1rem; background:#e6eee8; border-radius:.5rem; font-size:.88rem }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2.2rem; margin-top:2.1rem; padding:0; list-style:none }
+.grid li { border-top:2px solid #8faba0; padding-top:1rem }
+.grid h3 { margin:.7rem 0 }
+.grid p, .plan p { font-size:1rem }
+.integrate { display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:start }
+.integrate p+p { margin-top:1rem }
+.stack { display:grid; grid-template-columns:auto 1fr; gap:.65rem 1.3rem; margin:1.7rem 0 0 }
+.stack dt { font-weight:680 }
+.stack dd { margin:0; color:var(--muted) }
+blockquote { margin:1rem 0; border-left:3px solid var(--green); padding:.8rem 1.1rem; background:#e6eee8 }
+.plans { grid-template-columns:1fr 1fr; gap:1rem }
+.plan { border:1px solid #b8ccc2; border-radius:.8rem; padding:clamp(1.2rem,3vw,2.3rem); background:white }
+.plan h3 { font-size:1.7rem; margin:0 0 1rem }
+.plan ul { margin:1.3rem 0 0; padding:0 0 0 1.2rem }
+.plan li { border:0; padding:.25rem 0 }
+.plan li::marker { color:var(--green) }
+.plan:last-child { background:#ddf3e8 }
+.faq { display:grid; grid-template-columns:1fr 1.6fr; gap:2rem }
+.faq details:first-child { border:0; padding-top:0 }
+.final { text-align:center; background:var(--dark); padding:4rem 0; color:white }
+.final p { color:#d1dfdb; margin:1rem auto 1.5rem }
+footer { padding:1.3rem 0; font-size:.9rem }
+@container (width < 54rem) {
+  .feature,.integrate,.faq,.split,.grid { grid-template-columns:1fr; gap:1.35rem }
+  .split { gap:0 }
+  .decision { border-left:0; border-top:1px solid #344345 }
+  .stage { padding:0; background:none }
+  .editor { width:100% }
+  .code,.decision { padding-block:1.3rem }
+  .proofline { justify-content:flex-start }
+  .story { text-align:left }
+  .grid { margin-top:1.4rem }
 }
-</style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a href="#main" aria-label="Zhao home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3420 1000" aria-hidden="true"><g fill="currentColor"><path transform="translate(0 880) scale(1 -1)" d="M164 718V518C164 362 152 134 26 -22C55 -34 105 -67 125 -86C255 81 278 344 278 517V628C331 633 384 640 438 647V-67H557V665C604 673 651 681 696 691C713 345 749 67 895 -91C915 -58 954 -9 983 15C853 142 821 415 808 716L893 740L783 827C639 779 388 739 164 718Z"/><g transform="translate(1120 700) scale(.32 -.32)"><path transform="translate(0 0)" d="M115 1493H1370V1260L569 291H1393V0H92V233L893 1202H115Z"/><path transform="translate(1665 0)" d="M188 1493H573V924H1141V1493H1526V0H1141V633H573V0H188Z"/><path transform="translate(3559 0)" d="M1094 272H492L397 0H10L563 1493H1022L1575 0H1188ZM588 549H997L793 1143Z"/><path transform="translate(5324 0)" d="M870 1241Q694 1241 597.0 1111.0Q500 981 500 745Q500 510 597.0 380.0Q694 250 870 250Q1047 250 1144.0 380.0Q1241 510 1241 745Q1241 981 1144.0 1111.0Q1047 1241 870 1241ZM870 1520Q1230 1520 1434.0 1314.0Q1638 1108 1638 745Q1638 383 1434.0 177.0Q1230 -29 870 -29Q511 -29 306.5 177.0Q102 383 102 745Q102 1108 306.5 1314.0Q511 1520 870 1520Z"/></g></g></svg></a><a href="#hosted">Hosted search</a></div></header><main id="main" class="wrap"><section class="hero"><p class="small">Get a grip on your code.</p><p class="opener">You vibecoded a new app in one shot! Congratulations this probably isn’t for you!</p><h1>Inherited a codebase held together by duct tape, chewing gum and prayer?</h1><p>We built the original Zhao to fix the mistakes our own coding agents kept making. Then we used that version to rebuild Zhao from scratch for you.</p><a class="cta" href="#proof">See the write that didn’t happen</a></section><section class="mistakes" aria-labelledby="mistakes-title"><div class="pair" id="mistakes-title"><h2>Things that go wrong without Zhao</h2><h2>How Zhao solves it</h2></div>
-<dl>
-<div><dt>A file gets a truncated edit</dt><dd>Zhao blocks stale edits before they overwrite newer work. It previews the exact change and writes the whole file atomically, so an interruption won’t leave half a file. Zhao saves the previous version for undo.</dd></div>
-<div><dt>One bug was fixed and introduced 10 others</dt><dd>See what calls the code before you change it. Strict rename can stop when Zhao can’t resolve a reference. Review the preview to catch unintended changes before they land.</dd></div>
-<div><dt>Your CI caught fire</dt><dd>Review the change and run available checks before sending it to CI. If CI reports errors, trace the problem and undo a bad Zhao edit without rebuilding the old version by hand.</dd></div>
-</dl></section><section id="proof" class="proof" aria-labelledby="proof-title"><p class="small">One edit. Two versions of the file.</p><h2 id="proof-title">The file moved on. The edit didn’t.</h2><ol class="lanes"><li><h3>01 · Preview</h3><p>Your agent proposes a change against the file it read.</p></li><li><h3>02 · File changes</h3><p>Another edit lands before the agent applies its old preview.</p></li><li class="stop"><h3>03 · Write refused</h3><p><strong>Zhao refuses the stale write.</strong> The newer file stays unchanged, and your agent picks up from the current version.</p></li></ol><p>Spend review time deciding whether the change is good, not reconstructing what happened to the file.</p></section><section id="hosted" class="selling"><p class="small">Make search easier. Keep the same guardrails.</p><h2>Find code by meaning. Skip the model server.</h2><p>We’re building a low-cost subscription for hosted semantic search, so you won’t have to run an embedding server. Zhao’s structural tools and guarded edits are free; a compatible local embedding model is an option without a subscription.</p><p>Your search index stays with you. The hosted service will process requests, return vectors to your client, and keep no cloud cache of your inputs or vectors.</p></section></main><footer class="wrap quiet"><strong>Zhao</strong> · Get a grip on your code.</footer></body></html>
+@media (max-width:700px) {
+  header .wrap { gap:.25rem; padding:.55rem 0 }
+  .brand svg { width:5.8rem }
+  nav { gap:.8rem }
+  nav a:first-child,nav a:nth-child(2) { display:none }
+  .bar,.switch,.decision { padding-inline:1rem }
+  .line { padding-left:1rem }
+  .code .label { padding-left:1rem }
+  .hero { padding-bottom:1.7rem }
+  .hero .label { font-size:.71rem }
+  .switch button { width:100% }
+  .bar small { font-size:.73rem }
+  .actions .button { font-size:.95rem; padding-inline:1rem }
+  .proofline { gap:.45rem 1rem }
+  .story { margin-bottom:2.5rem }
+}
+@media (max-width:380px) {
+  .actions .button { width:100% }
+  nav a:nth-child(3) { display:none }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+  <a class="brand" href="#main" aria-label="Zhao home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3420 1000" aria-hidden="true"><g fill="currentColor"><path transform="translate(0 880) scale(1 -1)" d="M164 718V518C164 362 152 134 26 -22C55 -34 105 -67 125 -86C255 81 278 344 278 517V628C331 633 384 640 438 647V-67H557V665C604 673 651 681 696 691C713 345 749 67 895 -91C915 -58 954 -9 983 15C853 142 821 415 808 716L893 740L783 827C639 779 388 739 164 718Z"/><g transform="translate(1120 700) scale(.32 -.32)"><path transform="translate(0 0)" d="M115 1493H1370V1260L569 291H1393V0H92V233L893 1202H115Z"/><path transform="translate(1665 0)" d="M188 1493H573V924H1141V1493H1526V0H1141V633H573V0H188Z"/><path transform="translate(3559 0)" d="M1094 272H492L397 0H10L563 1493H1022L1575 0H1188ZM588 549H997L793 1143Z"/><path transform="translate(5324 0)" d="M870 1241Q694 1241 597.0 1111.0Q500 981 500 745Q500 510 597.0 380.0Q694 250 870 250Q1047 250 1144.0 380.0Q1241 510 1241 745Q1241 981 1144.0 1111.0Q1047 1241 870 1241ZM870 1520Q1230 1520 1434.0 1314.0Q1638 1108 1638 745Q1638 383 1434.0 177.0Q1230 -29 870 -29Q511 -29 306.5 177.0Q102 383 102 745Q102 1108 306.5 1314.0Q511 1520 870 1520Z"/></g></g></svg></a>
+  <nav aria-label="Main">
+    <a href="#example">Code example</a><a href="#workflow">How it works</a><a href="#faq">FAQ</a>
+    <a class="button" href="#hosted">Plans &amp; pricing</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+  <section class="hero">
+    <p class="label">Zhao for AI coding agents</p>
+    <h1>Stop your AI agent from<br> <em>overwriting your work.</em></h1>
+    <p class="lead">Zhao traces callers across files and previews your agent’s diff. If the file changes after preview, Zhao blocks the stale edit.</p>
+    <div class="actions">
+      <a class="button primary" href="#proof">See a blocked edit <span aria-hidden="true">↓</span></a>
+      <a class="button" href="#example">Inspect the code</a>
+    </div>
+    <p class="note">Free local tools · Works with your MCP agent</p>
+  </section>
+  <figure class="stage" id="proof" aria-label="Replay of a stale TypeScript edit">
+    <div class="editor">
+      <div class="bar"><span class="file"><span class="ts">TS</span>src/config.ts</span><small>text_edit · replay</small></div>
+      <div class="split">
+        <div class="code">
+          <div class="label">Agent’s proposed change</div>
+          <pre><span class="line"><b>1</b><span class="kw">export function</span> <span class="fn">retries</span>(): number {</span><span class="line minus"><b>−</b>  return 3;</span><span class="line plus"><b>+</b>  return 5;</span><span class="line"><b>3</b>}</span></pre>
+        </div>
+        <div class="decision" aria-live="polite" aria-atomic="true">
+          <h3 id="result">✓ Stale edit blocked</h3>
+          <p id="reason">You changed the retry count to 8 after the agent read the file. Zhao rejected its older edit.</p>
+          <code id="response">stale_revision · applied: false</code>
+        </div>
+      </div>
+      <div class="switch"><span>On disk &nbsp; <code id="disk">return 8;</code></span>
+        <button hidden id="replay" type="button">↻ Replay this edit</button>
+      </div>
+    </div>
+  </figure>
+  <div class="proofline"><span>Preview left the file untouched</span><span>Newer edit preserved</span><span>Verified over MCP</span></div>
+  <p class="story">We built the original Zhao to fix the mistakes our own coding agents kept making. Then we used that version to rebuild Zhao from scratch for you.</p>
+  <section class="block" id="example">
+    <div class="feature">
+      <div>
+        <p class="label">TypeScript · Two-file test case</p>
+        <h2>The bug was one file over.</h2>
+        <p><code>run</code> takes a number. A caller in <code>app.ts</code> passes a string. Looking at the function alone, you’d never see it.</p>
+        <p>Zhao’s <code>uses</code> query traced the call through the <code>./runtime.js</code> import to its TypeScript definition. We changed the argument and ran the compiler again.</p>
+      </div>
+      <div class="editor">
+        <div class="bar"><span class="file"><span class="ts">TS</span>src/runtime.ts</span><small>Definition</small></div>
+        <pre><span class="line"><span class="kw">export function</span> <span class="fn">run</span>(value: number): string {</span><span class="line">  return value.toFixed(2);</span><span class="line">}</span></pre>
+        <div class="bar"><span class="file"><span class="ts">TS</span>src/app.ts</span><small class="error">Line 4 · TS2345</small></div>
+        <pre><span class="line"><span class="kw">import</span> { run } <span class="kw">from</span> "./runtime.js";</span><span class="line"><span class="kw">export function</span> <span class="fn">main</span>(): string {</span><span class="line minus">−  return run("retry");</span><span class="line plus">+  return run(1);</span><span class="line">}</span></pre>
+        <div class="bar ok">✓ tsc --noEmit --strict &nbsp;·&nbsp; exit 0</div>
+      </div>
+    </div>
+    <details class="method"><summary>Reproduce the example and check the results</summary>
+      <p>We ran these small fixtures on December 15, 2026 with the installed Zhao MCP server (core 0.2.0a1, TypeScript pack 0.1.0a1) and TypeScript 6.0.3. The replay above steps through the recorded outcome in your browser.</p>
+      <p>To check the type error independently, save the definition above in <code>src/runtime.ts</code> and this caller in <code>src/app.ts</code> in a scratch project.</p>
+      <pre>import { run } from "./runtime.js";
+
+export function main(): string {
+  return run("retry");
+}</pre>
+      <p>Run <code>tsc --noEmit --strict src/app.ts</code>. Expect TS2345 at line 4. Change <code>"retry"</code> to <code>1</code> and rerun. The compiler should exit successfully.</p>
+      <p>With the preview installed, activate the scratch project and ask your agent to call <code>uses</code> on <code>run</code>. It should identify <code>main</code> in <code>src/app.ts</code>. Preview the change with <code>text_edit</code>, apply it with the preview revision, then call <code>undo</code>. In our run, undo restored the original bytes.</p>
+      <p>To test the guard, save the three-line <code>retries</code> function above with <code>return 3;</code>. Preview the change to 5. Save 8 yourself, then apply the preview with its original revision. Check for <code>stale_revision</code> and confirm the file still says 8.</p>
+    </details>
+  </section>
+  <section class="block" id="workflow">
+    <p class="label">How it works</p><h2>From a question to a checked edit.</h2>
+    <ol class="grid">
+      <li><span class="label">01 / Trace</span><h3>Find the callers</h3><p>Zhao indexes definitions and references in your checkout so the agent can follow a call across files.</p></li>
+      <li><span class="label">02 / Review</span><h3>Read the diff first</h3><p>Ask the agent to preview a change to a named function or method before writing to disk.</p></li>
+      <li><span class="label">03 / Apply</span><h3>Check the revision</h3><p>Zhao compares the file with the preview revision, rejects stale writes and saves the prior version for undo.</p></li>
+    </ol>
+  </section>
+  <section class="block integrate" id="setup">
+    <div><p class="label">Your workflow</p><h2>Keep your editor and your agent.</h2>
+      <dl class="stack">
+        <dt>Agent</dt><dd>Claude Code, Codex or another MCP client</dd>
+        <dt>Server</dt><dd><code>zhao-mcp</code> on your machine</dd>
+        <dt>Packs</dt><dd>Python and TypeScript</dd>
+      </dl>
+    </div>
+    <div>
+      <p>With the preview installed, add <code>zhao-mcp</code> as a local server in your agent’s MCP settings. Enable the pack for your language and open one repository.</p>
+      <p>Select a function and try this prompt before a rename.</p><blockquote>Use Zhao to find the callers of this function. Show me the files a rename would touch and flag any references you can’t resolve. Wait for my review before writing.</blockquote>
+      <p>Your existing Git host, code review and CI checks still fit the same workflow.</p>
+    </div>
+  </section>
+  <section class="block" id="privacy">
+    <p class="label">Code and privacy</p><h2>What leaves your machine?</h2>
+    <div class="grid">
+      <div><h3>Local code graph</h3><p>Zhao builds its index in your environment. You can navigate and edit without sending code to an embedding provider.</p></div>
+      <div><h3>Your agent</h3><p>Your agent can pass tool results to its model. Its provider and your settings determine how those results are handled.</p></div>
+      <div><h3>Optional hosted search</h3><p>The planned service would turn search terms and code excerpts into vectors. The design keeps the index local and skips cloud caching of inputs and vectors.</p></div>
+    </div>
+  </section>
+  <section class="block" id="hosted">
+    <p class="label">Plans &amp; pricing</p><h2>Local tools are free. Hosted search is optional.</h2>
+    <div class="grid plans">
+      <div class="plan"><p class="label">Local</p><h3>Free</h3><p>Trace calls and protect edits on your machine.</p><ul><li>Code navigation, previews and undo</li><li>Optional semantic search with your own compatible embedding model</li></ul></div>
+      <div class="plan"><p class="label">Hosted search · Planned</p><h3>Price to be announced</h3><p>Search by meaning without running a model server.</p><ul><li>Hosted embedding generation</li><li>Local search index and the same edit controls</li></ul></div>
+    </div>
+  </section>
+  <section class="block faq" id="faq">
+    <h2>Before you try it</h2><div>
+      <details><summary>Can I use Zhao alongside my current tools?</summary><p>Yes. Connect it to one project through MCP and start with caller lookups. The revision guard covers writes made through Zhao with a pinned revision. Direct shell and editor writes use their own rules.</p></details>
+      <details><summary>What happens when a reference is ambiguous?</summary><p>Strict rename can refuse a change when it can’t verify a reference. Dynamic calls may have no resolved target. Check the reported sites and run your tests before merging.</p></details>
+      <details><summary>What if an edit breaks CI?</summary><p>Use the diff to locate the change and run the failing check locally. Zhao can undo a recorded edit when the file still matches the version it wrote.</p></details>
+      <details><summary>Can I sign up for hosted search today?</summary><p>Hosted search is in development. Pricing and usage limits are pending. The free structural tools work independently of the subscription.</p></details>
+    </div>
+  </section>
+</div>
+<section class="final"><div class="wrap"><h2>See what happens when the file changes.</h2>
+  <p>Step through the same edit your agent would make.</p>
+  <a class="button" id="restart" href="#proof">Replay the blocked edit ↑</a>
+</div></section>
+</main>
+<footer class="wrap"><strong>Zhao · Get a grip on your code.</strong><a href="#main">Back to top ↑</a></footer>
+<script>
+const replay = document.getElementById('replay');
+const steps = [
+  ['Preview ready', 'The agent read 3 and proposed 5. The file still holds the original value.', 'applied: false', 'return 3;', 'Save your change to 8 →'],
+  ['File changed', 'You saved 8. The agent still has a preview based on the original file.', 'revision changed', 'return 8;', 'Apply the old preview →'],
+  ['✓ Stale edit blocked', 'You changed the retry count to 8 after the agent read the file. Zhao rejected its older edit.', 'stale_revision · applied: false', 'return 8;', '↻ Replay this edit']
+];
+let current = 2;
+function showStep(index) {
+  current = index;
+  const [title, reason, response, disk, action] = steps[index];
+  document.getElementById('result').textContent = title;
+  document.getElementById('reason').textContent = reason;
+  document.getElementById('response').textContent = response;
+  document.getElementById('disk').textContent = disk;
+  replay.textContent = action;
+}
+replay.hidden = false;
+replay.addEventListener('click', () => showStep((current + 1) % steps.length));
+document.getElementById('restart').addEventListener('click', () => showStep(0));
+</script>
+</body>
+</html>
