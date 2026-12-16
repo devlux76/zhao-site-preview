@@ -258,7 +258,7 @@ export function main(): string {
     <p class="label">Plans</p><h2>Free local tools. Hosted search with a subscription.</h2>
     <div class="grid plans">
       <div class="plan"><p class="label">Local</p><h3>Free</h3><p>Trace calls and protect edits on your machine.</p><ul><li>Code navigation, previews and undo</li><li>Optional semantic search with your own compatible embedding model</li></ul></div>
-      <div class="plan"><p class="label">Subscription</p><h3>Hosted search</h3><p>Find code by describing what it does. Skip setting up, configuring, and maintaining an embedding server.</p><ul><li>We run the embedding server</li><li>Your vectors and search index stay on your machine</li></ul></div>
+      <div class="plan"><p class="label">Hosted search</p><h3>$9.99 per month or $99 per year</h3><p>Find code by describing what it does. Skip setting up, configuring, and maintaining an embedding server.</p><ul><li>We run the embedding server</li><li>Your vectors and search index stay on your machine</li></ul></div>
     </div>
   </section>
   <section class="block faq" id="faq">
@@ -266,7 +266,7 @@ export function main(): string {
       <details><summary>Can I use Zhao alongside my current tools?</summary><p>Yes. Connect it to one project through MCP and start with caller lookups. The revision guard covers writes made through Zhao with a pinned revision. Direct shell and editor writes use their own rules.</p></details>
       <details><summary>What happens when a reference is ambiguous?</summary><p>Strict rename can refuse a change when it can’t verify a reference. Dynamic calls may have no resolved target. Check the reported sites and run your tests before merging.</p></details>
       <details><summary>What if an edit breaks CI?</summary><p>Use the diff to locate the change and run the failing check locally. Zhao can undo a recorded edit when the file still matches the version it wrote.</p></details>
-      <details><summary>Do I need a subscription to use Zhao?</summary><p>No. Code navigation, guarded edits and undo are free. Subscribe to search by meaning without running your own embedding server. Your checkout stays local.</p></details>
+      <details><summary>Do I need a subscription to use Zhao?</summary><p>No. Code navigation, guarded edits and undo are free. Hosted search costs $9.99 per month or $99 per year and lets you search by meaning without running your own embedding server. Your checkout stays local.</p></details>
     </div>
   </section>
 </div>
